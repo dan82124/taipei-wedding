@@ -26,7 +26,7 @@
   :root{
     --wine:#6e1423; --wine-deep:#4f0d18; --wine-2:#7d1b2c;
     --cream:#fbf6ef; --blush:#f6e9e3; --paper:#fffdf9;
-    --ink:#3a1a1f; --muted:#8b6c70; --line:#e6d4cd; --gold:#b48c5c; --gold-soft:#d8bf97;
+    --ink:#3a1a1f; --muted:#75565b; --line:#e6d4cd; --gold:#b48c5c; --gold-soft:#d8bf97; --gold-text:#8a6534; --muted-text:#75565b;
     --serif:"Cormorant Garamond","Noto Serif TC",Georgia,serif;
     --sc:"Cormorant SC","Noto Serif TC",Georgia,serif;
     --script:"Pinyon Script",cursive;
@@ -35,8 +35,8 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{font-variant-numeric:lining-nums;margin:0;background:var(--cream);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  body.zh{font-family:var(--zh);font-size:16.5px;line-height:1.85}
+  body{font-variant-numeric:lining-nums;margin:0;background:var(--cream);color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body.zh{font-family:var(--zh);font-size:18px;line-height:1.85}
   [lang-show]{display:none}
   body.zh [lang-show="zh"], body.en [lang-show="en"]{display:revert}
   ::selection{background:var(--wine);color:var(--cream)}
@@ -64,21 +64,24 @@
       linear-gradient(165deg,#f4ebe1 0%,#ecdccd 50%,#f5ece3 100%)}
   .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .blossom{position:absolute;pointer-events:none;opacity:.9}
+  .blossom{position:absolute;pointer-events:none;opacity:0;animation:fadein 1.6s ease .1s forwards}
+  @keyframes fadein{to{opacity:.9}}
   .blossom.tl{top:40px;left:-30px;width:min(360px,48vw)}
   .blossom.br{bottom:-20px;right:-40px;width:min(380px,52vw);transform:scale(-1,-1)}
-  .lanterns{position:absolute;top:0;right:clamp(16px,9vw,140px);display:flex;gap:22px;pointer-events:none}
+  .lanterns{position:absolute;top:58px;right:clamp(16px,9vw,140px);display:flex;gap:22px;pointer-events:none;z-index:1;opacity:0;animation:drop 1.2s var(--ease) .2s forwards}
+  @keyframes drop{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
   .lantern{transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
   .lantern:nth-child(2){animation-delay:-1.6s;margin-top:28px}
   .lantern:nth-child(3){animation-delay:-3.1s;margin-top:-6px}
   @keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
-  @media (max-width:680px){.lanterns{right:10px;gap:12px;transform:scale(.72);transform-origin:top right}.blossom.tl{top:56px}}
+  @media (max-width:680px){.lanterns{right:14px;gap:10px;top:108px;zoom:.6}.blossom.tl{top:56px}}
 
-  .envelope{position:relative;width:min(420px,84vw);aspect-ratio:1/1.12;z-index:2}
+  .envelope{position:relative;width:min(420px,84vw);aspect-ratio:1/1.12;z-index:2;animation:settle .9s var(--ease) both}
+  @keyframes settle{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   .env-back{position:absolute;left:0;right:0;bottom:0;height:46%;background:var(--wine-deep);border-radius:3px}
   .envelope{perspective:900px}
   .flap{position:absolute;left:0;right:0;bottom:46%;height:30%;transform-origin:50% 100%;z-index:5;transform:rotateX(180deg);
-    animation:flap 1.1s var(--ease) .5s forwards}
+    animation:flap 1s var(--ease) 1.05s forwards}
   .flap svg{width:100%;height:100%;display:block;transform:scaleY(-1)}
   @keyframes flap{
     0%{transform:rotateX(180deg);z-index:5;animation-timing-function:cubic-bezier(.5,0,.75,0)}
@@ -87,20 +90,21 @@
     100%{transform:rotateX(0deg);z-index:0}}
   /* the card lives inside a clipping box that ends at the envelope's bottom edge,
      so while it's tucked in the pocket nothing shows below the envelope */
-  .card-clip{position:absolute;left:0;right:0;top:-10%;bottom:0;overflow:hidden;z-index:1;pointer-events:none}
+  .card-clip{position:absolute;left:0;right:0;top:-10%;bottom:0;overflow:hidden;z-index:1;pointer-events:none;visibility:hidden;animation:show 0s 1.55s forwards}
+  @keyframes show{to{visibility:visible}}
   .card{position:absolute;left:6.5%;right:6.5%;bottom:6.36%;height:82.73%;background:var(--paper);padding:11px;
     box-shadow:0 10px 30px -8px rgba(60,10,20,.25);transform:translateY(60%);
-    animation:rise 1.4s cubic-bezier(.16,1,.3,1) 1.35s forwards}
+    animation:rise 1.5s cubic-bezier(.16,1,.3,1) 1.75s forwards}
   @keyframes rise{to{transform:translateY(0)}}
-  .card-stripe{position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--wine) 0 6px,#fff 6px 12px);background-position:center}
+  .card-stripe{position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--wine) 0 6px,#fff 6px 12px) top center/100% 11px no-repeat,repeating-linear-gradient(90deg,var(--wine) 0 6px,#fff 6px 12px) bottom center/100% 11px no-repeat,repeating-linear-gradient(0deg,var(--wine) 0 6px,#fff 6px 12px) left center/11px 100% no-repeat,repeating-linear-gradient(0deg,var(--wine) 0 6px,#fff 6px 12px) right center/11px 100% no-repeat}
   .card-inner{position:absolute;inset:11px;background:var(--paper);display:flex;flex-direction:column;align-items:center;text-align:center;padding:9% 8% 0}
   .card-inner::before{content:"";position:absolute;inset:9px;border:1px solid rgba(110,20,35,.28);pointer-events:none}
   .kicker{font-family:var(--sc);color:var(--wine);letter-spacing:.16em;font-size:14px}
-  body.zh .kicker{font-family:var(--zh);letter-spacing:.42em;font-size:14px}
+  body.zh .kicker{font-family:var(--zh);letter-spacing:.6em;font-size:15px;padding-left:.6em}
   .names{font-family:var(--script);color:var(--wine);font-size:clamp(38px,8.4vw,52px);line-height:1;margin:12px 0 0}
-  .names .amp{display:block;font-size:.55em;margin:2px 0;color:var(--gold)}
+  .names .amp{display:block;font-size:.62em;margin:2px 0;color:var(--gold-text)}
   .names-zh{font-family:var(--zh);color:var(--wine);letter-spacing:.38em;font-size:15px;margin-top:12px;padding-left:.38em}
-  .names-zh i{font-style:normal;color:var(--gold);margin:0 .2em}
+  .names-zh i{font-style:normal;color:var(--gold-text);margin:0 .2em}
   .card .date{font-family:var(--sc);color:var(--ink);letter-spacing:.2em;font-size:14px;margin-top:8px;opacity:.85}
   @media (max-width:520px){
     .card-inner{padding-top:7%}
@@ -111,17 +115,20 @@
   }
   .env-front{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:3;pointer-events:none;filter:drop-shadow(0 24px 30px rgba(79,13,24,.35))}
   .env-front svg{width:100%;height:100%;display:block}
-  .seal{position:absolute;left:50%;bottom:calc(20.6% - 33px);transform:translateX(-50%) scale(.6);opacity:0;width:66px;height:66px;z-index:6;animation:seal .7s var(--ease) 2.2s forwards}
-  @keyframes seal{to{opacity:1;transform:translateX(-50%) scale(1)}}
+  .seal{position:absolute;left:50%;bottom:calc(16% - 30px);transform:translateX(-50%);width:66px;height:66px;z-index:6;animation:unseal .45s cubic-bezier(.5,0,.75,0) .75s forwards}
+  @keyframes unseal{to{opacity:0;transform:translateX(-50%) translateY(-10px) scale(1.18)}}
   .seal svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 
-  .countdown{position:relative;z-index:2;display:flex;align-items:center;margin-top:46px;color:var(--wine)}
+  .countdown{position:relative;z-index:2;margin-top:44px;color:var(--wine);text-align:center;opacity:0;animation:fadeUp .9s var(--ease) 2.9s forwards}
+  .countdown .num{font-family:var(--serif);font-size:clamp(42px,7vw,54px);line-height:1;margin:0 .22em;letter-spacing:0;vertical-align:-.08em;font-variant-numeric:lining-nums}
+  .countdown .cd-line{font-family:var(--zh);font-size:18px;letter-spacing:.16em}
+  body.en .countdown .cd-line{font-family:var(--sc);letter-spacing:.14em}
   .countdown > div{text-align:center;padding:0 clamp(14px,4vw,30px)}
   .countdown > div + div{border-left:1px solid rgba(110,20,35,.22)}
   .countdown b{display:block;margin-bottom:8px;font-family:var(--serif);font-weight:400;font-size:clamp(32px,6vw,44px);line-height:1;font-variant-numeric:lining-nums tabular-nums}
   .countdown span{margin-top:6px;font-family:var(--sc);font-size:12px;letter-spacing:.2em;opacity:.75}
   body.zh .countdown span{font-family:var(--zh);letter-spacing:.3em}
-  .hero-cta{position:relative;z-index:2;margin-top:34px}
+  .hero-cta{position:relative;z-index:2;margin-top:30px;opacity:0;animation:fadeUp .9s var(--ease) 3.1s forwards}
   .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;width:1px;height:42px;background:linear-gradient(var(--wine),transparent);opacity:.45;animation:hint 2.4s ease-in-out infinite}
   @keyframes hint{0%,100%{transform:translate(-50%,0);opacity:.15}50%{transform:translate(-50%,8px);opacity:.5}}
 
@@ -131,22 +138,29 @@
   body.zh .btn{font-family:var(--zh);letter-spacing:.4em;padding-left:44px;padding-right:40px}
 
   /* ---------- sections ---------- */
-  section{padding:120px 22px}
+  section{padding:clamp(72px,10vw,112px) 22px}
+  #details{padding-bottom:clamp(64px,8vw,88px)}
   .wrap{max-width:960px;margin:0 auto}
-  .eyebrow{display:block;text-align:center;font-family:var(--sc);color:var(--gold);letter-spacing:.3em;font-size:13px;margin-bottom:6px}
+  .eyebrow{display:block;text-align:center;font-family:var(--sc);color:var(--gold-text);letter-spacing:.3em;font-size:13px;margin-bottom:6px}
   body.zh .eyebrow{font-family:var(--zh);letter-spacing:.5em}
   h2{font-family:var(--script);font-weight:400;color:var(--wine);text-align:center;font-size:clamp(48px,9vw,72px);margin:0;line-height:1.05}
   body.zh h2{font-family:var(--zh);font-weight:500;font-size:clamp(30px,5.2vw,40px);letter-spacing:.32em;padding-left:.32em;line-height:1.4}
   .orn{display:block;margin:18px auto 50px;width:180px;height:18px;color:var(--gold)}
+  .hosts{text-align:center;max-width:640px;margin:0 auto 34px;font-family:var(--zh);letter-spacing:.12em;line-height:2.2;color:var(--ink)}
+  .hosts .sig{display:block;margin-top:10px;color:var(--wine);letter-spacing:.3em}
+  body.en .hosts{display:none}
   .intro{text-align:center;max-width:620px;margin:0 auto 64px;font-size:1.12em;font-style:italic;color:var(--ink)}
   body.zh .intro{font-style:normal;font-size:1.02em;line-height:2.2;letter-spacing:.06em}
 
   .details{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
   @media (max-width:860px){.details{grid-template-columns:1fr;max-width:460px;margin:0 auto}}
-  .dcard{position:relative;background:var(--paper);padding:40px 28px 34px;text-align:center;border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+  .dcard{position:relative;display:flex;flex-direction:column;align-items:center;background:var(--paper);padding:40px 28px 34px;text-align:center;border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
   .dcard::before{content:"";position:absolute;inset:6px;border:1px solid rgba(180,140,92,.25);pointer-events:none}
   .dcard:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(79,13,24,.35)}
-  .dcard .ico{width:30px;height:30px;color:var(--wine);margin-bottom:14px}
+  .dcard .ico{width:30px;height:30px;color:var(--wine);margin-bottom:14px;flex:none}
+  .dcard .link{margin-top:auto!important;padding-top:14px}
+  .dcard .lunar{color:var(--gold-text);font-size:.92em;margin-top:2px}
+  @media (max-width:860px){.dcard{padding:28px 20px}.dcard::before{display:none}}
   .dcard h3{font-family:var(--sc);font-weight:500;color:var(--wine);letter-spacing:.22em;font-size:16px;margin:0 0 14px}
   body.zh .dcard h3{font-family:var(--zh);letter-spacing:.4em;font-size:15px}
   .dcard p{margin:0 0 4px}
@@ -176,27 +190,29 @@
   .transit > div{padding:34px 28px;text-align:center}
   .transit > div + div{border-left:1px solid rgba(110,20,35,.18)}
   @media (max-width:860px){.transit > div + div{border-left:0;border-top:1px solid rgba(110,20,35,.18)}}
-  .transit .tag{display:inline-block;font-family:var(--sc);font-size:12px;letter-spacing:.22em;color:var(--cream);background:var(--wine);padding:3px 12px;margin-bottom:14px}
+  .transit .tag{display:inline-block;font-family:var(--sc);font-size:13px;letter-spacing:.22em;color:var(--wine);border:1px solid rgba(110,20,35,.45);padding:3px 14px;margin-bottom:14px}
   body.zh .transit .tag{font-family:var(--zh);letter-spacing:.3em}
   .transit b{color:var(--wine);font-weight:500}
 
   /* ---------- RSVP ---------- */
   .rsvp-lead{text-align:center;max-width:560px;margin:0 auto 40px;color:var(--ink)}
-  .deadline{display:inline-block;margin-top:6px;font-family:var(--sc);color:var(--wine);letter-spacing:.16em;font-size:1.1em;border-top:1px solid var(--gold-soft);border-bottom:1px solid var(--gold-soft);padding:6px 18px}
-  body.zh .deadline{font-family:var(--zh);letter-spacing:.2em;font-size:1em}
+  .deadline{display:inline-block;font-family:var(--serif);color:var(--wine);font-weight:500;letter-spacing:.04em;font-size:1.06em;border-bottom:1px solid var(--gold-soft);padding:0 4px 1px}
+  body.zh .deadline{font-family:var(--zh);letter-spacing:.06em;font-size:1em}
   .form-card{position:relative;max-width:620px;margin:0 auto;background:var(--paper);padding:48px clamp(22px,6vw,56px) 44px;box-shadow:0 30px 60px -40px rgba(79,13,24,.45)}
-  .form-card::before{content:"";position:absolute;inset:0;padding:8px;background:repeating-linear-gradient(90deg,var(--wine) 0 5px,#fff 5px 10px);
+  .form-card::before{content:"";position:absolute;inset:0;padding:8px;background:repeating-linear-gradient(90deg,var(--wine) 0 5px,#fff 5px 10px) top center/100% 8px no-repeat,repeating-linear-gradient(90deg,var(--wine) 0 5px,#fff 5px 10px) bottom center/100% 8px no-repeat,repeating-linear-gradient(0deg,var(--wine) 0 5px,#fff 5px 10px) left center/8px 100% no-repeat,repeating-linear-gradient(0deg,var(--wine) 0 5px,#fff 5px 10px) right center/8px 100% no-repeat;
     -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
-  .form-card::after{content:"";position:absolute;inset:16px;border:1px solid rgba(110,20,35,.2);pointer-events:none}
+  .form-card::after{content:none}
   .field{margin-bottom:28px;position:relative}
-  .lb{display:block;font-family:var(--sc);color:var(--wine);letter-spacing:.14em;font-size:14px;margin-bottom:10px}
-  body.zh .lb{font-family:var(--zh);letter-spacing:.2em;font-size:14px}
+  .lb{display:block;font-family:var(--sc);color:var(--wine);letter-spacing:.08em;font-size:17px;margin-bottom:10px}
+  body.zh .lb{font-family:var(--zh);letter-spacing:.08em;font-size:16px;font-weight:500}
   .lb .opt{font-family:var(--serif);font-style:italic;color:var(--muted);letter-spacing:.02em;font-size:14px;margin-left:4px}
   body.zh .lb .opt{font-family:var(--zh);font-style:normal;font-size:12px;letter-spacing:.1em}
-  input[type=text],select,textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 2px 10px;outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+  input[type=text],select,textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:#fff;border:1px solid #c9b2ab;border-radius:3px;min-height:52px;padding:12px 14px;outline:none;transition:border-color .3s,box-shadow .3s;-webkit-appearance:none;appearance:none}
+  .invalid{border-color:#a3142a!important;box-shadow:0 0 0 3px rgba(163,20,42,.12)}
+  .choice.invalid label{border-color:#a3142a}
   select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236e1423' stroke-width='1.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:24px;cursor:pointer}
-  input:focus,select:focus,textarea:focus{border-bottom-color:var(--wine)}
-  textarea{min-height:84px;resize:vertical;border:1px solid var(--line);padding:12px 14px}
+  input:focus,select:focus,textarea:focus{border-color:var(--wine);box-shadow:0 0 0 3px rgba(110,20,35,.1)}
+  textarea{min-height:96px;resize:vertical}
   textarea:focus{border-color:var(--wine)}
   .choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .choice input{position:absolute;opacity:0;pointer-events:none}
@@ -211,13 +227,14 @@
   .reveal-fields.on{grid-template-rows:1fr;opacity:1}
   .counts{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-bottom:28px}
   @media (max-width:360px){.counts{grid-template-columns:1fr}}
-  .stepper{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:2px 0 6px}
-  .stepper button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(110,20,35,.35);background:transparent;color:var(--wine);font-size:18px;line-height:1;cursor:pointer;transition:.2s;display:grid;place-items:center}
+  .stepper{display:flex;align-items:center;justify-content:space-between;border:1px solid #c9b2ab;border-radius:3px;background:#fff;padding:4px}
+  .stepper button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(110,20,35,.35);background:transparent;color:var(--wine);font-size:18px;line-height:1;cursor:pointer;transition:.2s;display:grid;place-items:center}
   .stepper button:hover:not(:disabled){background:var(--wine);color:var(--cream)}
-  .stepper button:disabled{opacity:.25;cursor:default}
+  .stepper button:disabled{opacity:.4;cursor:default}
   .stepper output{font-family:var(--serif);font-size:22px;color:var(--ink);min-width:30px;text-align:center;font-variant-numeric:lining-nums}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  .err{color:#a3142a;font-size:.86em;margin-top:8px;display:none}
+  .err{color:#a3142a;font-size:.9em;margin-top:8px;display:none}
+  @media (max-width:520px){.form-card{padding:44px 30px 40px}}
   .submit{text-align:center;margin-top:8px}
   .thanks{display:none;max-width:620px;margin:0 auto;text-align:center;background:var(--paper);padding:64px 30px;box-shadow:0 30px 60px -40px rgba(79,13,24,.45);position:relative}
   .thanks.show{display:block;animation:fadeUp .8s var(--ease)}
@@ -242,7 +259,7 @@
 
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
-    .card{transform:none}.flap{transform:none;z-index:0}.seal{opacity:1;transform:translateX(-50%)}.rv{opacity:1;transform:none}html{scroll-behavior:auto}
+    .card{transform:none}.card-clip{visibility:visible}.flap{transform:none;z-index:0}.seal{display:none}.countdown,.hero-cta,.lanterns,.blossom,.envelope{opacity:1}.rv{opacity:1;transform:none}html{scroll-behavior:auto}
   }
 </style>
 </head>
@@ -301,7 +318,7 @@
     <div class="card-clip"><div class="card">
       <div class="card-stripe"></div>
       <div class="card-inner">
-        <div class="kicker"><span lang-show="zh">誠摯邀請您蒞臨</span><span lang-show="en">Together with our families</span></div>
+        <div class="kicker"><span lang-show="zh">喜宴邀請</span><span lang-show="en">Please join us to celebrate</span></div>
         <div class="names">Dan<span class="amp">&amp;</span>Hang</div>
         <div class="names-zh">李孟穎<i>・</i>茶清姮</div>
         <div class="date" id="heroDate"></div>
@@ -311,7 +328,7 @@
       <svg viewBox="0 0 420 290" preserveAspectRatio="none">
         <defs><linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d1b2c"/><stop offset="1" stop-color="#6a1222"/></linearGradient></defs>
         <path d="M0,0 L210,160 L420,0 L420,290 L0,290 Z" fill="url(#ef)"/>
-        <path d="M0,290 L195,150 Q210,140 225,150 L420,290 Z" fill="#5e1020" opacity=".55"/>
+        <path d="M0,290 L210,150 L420,290 Z" fill="#5e1020" opacity=".55"/>
         <path d="M0,0 L210,160 L420,0" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/>
       </svg>
     </div>
@@ -324,11 +341,8 @@
     </div>
   </div>
 
-  <div class="countdown" id="countdown" aria-hidden="true">
-    <div><b id="cdD">0</b><span lang-show="zh">天</span><span lang-show="en">Days</span></div>
-    <div><b id="cdH">0</b><span lang-show="zh">時</span><span lang-show="en">Hours</span></div>
-    <div><b id="cdM">0</b><span lang-show="zh">分</span><span lang-show="en">Minutes</span></div>
-    <div><b id="cdS">0</b><span lang-show="zh">秒</span><span lang-show="en">Seconds</span></div>
+  <div class="countdown" id="countdown">
+    <div class="cd-line"><span lang-show="zh">距離喜宴還有<span class="num" id="cdD">0</span>天</span><span lang-show="en"><span class="num" id="cdD2">0</span> days to go</span></div>
   </div>
   <div class="hero-cta">
     <a class="btn" href="#rsvp"><span lang-show="zh">回覆出席</span><span lang-show="en">Kindly Reply</span></a>
@@ -350,9 +364,10 @@
       <svg class="orn"><use href="#orn"/></svg>
     </div>
 
+    <div class="hosts rv" id="hosts" hidden></div>
     <p class="intro rv">
-      <span lang-show="zh">我們即將結為連理。<br>適逢元宵佳節，誠摯邀請您與我們的家人一同午宴，<br>分享這份團圓與喜悅。</span>
-      <span lang-show="en">We're getting married! On the day of the Lantern Festival — a night for reunion — we'd love for you to join us and our families for a celebration lunch in Taipei.</span>
+      <span lang-show="zh">我們即將結為連理。<br>適逢元宵佳節，誠摯邀請您與我們的家人共享午宴，<br>分享這份團圓與喜悅。</span>
+      <span lang-show="en">We're getting married! On the day of the Lantern Festival — a day of reunion — we'd love for you to join us and our families for a celebration lunch in Taipei.</span>
     </p>
 
     <div class="details">
@@ -360,6 +375,7 @@
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         <h3><span lang-show="zh">日期</span><span lang-show="en">When</span></h3>
         <p class="big" id="dateLong"></p>
+        <p class="lunar"><span lang-show="zh">農曆正月十五 ・ 元宵</span><span lang-show="en">Lunar 1st month, 15th day · Lantern Festival</span></p>
         <p id="timeLine"></p>
         <a class="link" id="calLink" href="#" target="_blank" rel="noopener"><span lang-show="zh">加入行事曆</span><span lang-show="en">Add to calendar</span></a>
       </div>
@@ -421,9 +437,7 @@
       <svg class="orn"><use href="#orn"/></svg>
     </div>
     <div class="rsvp-lead rv">
-      <p><span lang-show="zh">為妥善安排座位與餐點，敬請於</span><span lang-show="en">So we can plan seating and meals, kindly reply by</span></p>
-      <span class="deadline" id="deadlineLine"></span>
-      <p style="margin-top:10px"><span lang-show="zh">前回覆，謝謝！</span><span lang-show="en"></span></p>
+      <p><span lang-show="zh">為妥善安排座位與餐點，<br>敬請於 <span class="deadline" id="deadlineLine"></span> 前回覆，謝謝！</span><span lang-show="en">So we can plan seating and meals,<br>kindly reply by <span class="deadline" id="deadlineLine2"></span></span></p>
     </div>
 
     <div class="preview-flag" id="previewFlag">Preview mode — the form isn't connected to Google Sheets yet. Paste your Apps Script URL into CONFIG.sheetUrl.</div>
@@ -449,15 +463,6 @@
         <div class="err" id="errAtt"><span lang-show="zh">請選擇是否出席</span><span lang-show="en">Please choose one</span></div>
       </div>
 
-      <div class="field">
-        <label class="lb" for="side"><span lang-show="zh">您是</span><span lang-show="en">You are a guest of</span></label>
-        <select id="side" name="side">
-          <option value="groom" data-zh="男方親友（孟穎）" data-en="Dan's family & friends">男方親友（孟穎）</option>
-          <option value="bride" data-zh="女方親友（清姮）" data-en="Hang's family & friends">女方親友（清姮）</option>
-          <option value="both" data-zh="兩位共同的朋友" data-en="Friends of both">兩位共同的朋友</option>
-        </select>
-      </div>
-
       <div class="reveal-fields" id="attFields"><div>
         <div class="counts">
           <div>
@@ -469,11 +474,11 @@
             <div class="stepper" data-name="children" data-min="0" data-max="6" data-val="0"></div>
           </div>
           <div>
-            <span class="lb"><span lang-show="zh">其中素食</span><span lang-show="en">Vegetarian meals</span></span>
+            <span class="lb"><span lang-show="zh">素食份數</span><span lang-show="en">Vegetarian meals</span></span>
             <div class="stepper" data-name="vegetarian" data-min="0" data-max="14" data-val="0"></div>
           </div>
           <div>
-            <span class="lb"><span lang-show="zh">兒童座椅</span><span lang-show="en">High chairs</span></span>
+            <span class="lb"><span lang-show="zh">兒童餐椅</span><span lang-show="en">High chairs</span></span>
             <div class="stepper" data-name="highchairs" data-min="0" data-max="6" data-val="0"></div>
           </div>
         </div>
@@ -540,6 +545,10 @@ const CONFIG = {
 
   email: "ciaohanganddan@gmail.com",
 
+  // Formal hosts line (Chinese only). Leave hostsSig empty to hide it.
+  hostsBody: "",
+  hostsSig: "",
+
   // Program (shown under the details). Times are approximate.
   timeline: [
     { t: "11:30", zh: "賓客入席 ・ 迎賓", en: "Guests arrive · Welcome" },
@@ -585,7 +594,12 @@ const CONFIG = {
     $("dateLong").textContent = zh ? "2027 年 2 月 20 日（六）" : "Saturday, February 20, 2027";
     $("timeLine").textContent = zh ? CONFIG.timeZh : CONFIG.timeEn;
     $("hallLine").textContent = zh ? CONFIG.hallZh : CONFIG.hallEn;
-    $("deadlineLine").textContent = zh ? CONFIG.rsvpByZh : CONFIG.rsvpByEn;
+    $("deadlineLine").textContent = CONFIG.rsvpByZh; $("deadlineLine2").textContent = CONFIG.rsvpByEn;
+    if (CONFIG.hostsSig){
+      const h = $("hosts"); h.hidden = false; h.textContent = "";
+      CONFIG.hostsBody.split("\n").forEach((line,i) => { if (i) h.append(document.createElement("br")); h.append(line); });
+      const sig = document.createElement("span"); sig.className = "sig"; sig.textContent = CONFIG.hostsSig; h.append(sig);
+    }
     $("timelineNote").textContent = zh ? CONFIG.timelineNoteZh : CONFIG.timelineNoteEn;
     const tl = $("timeline"); tl.textContent = "";
     CONFIG.timeline.forEach(i => {
@@ -607,14 +621,13 @@ const CONFIG = {
   $("emailLink").textContent = CONFIG.email;
 
   // ---- countdown ----
+  // whole days left, counted on Taipei calendar dates
   function tick(){
-    let s = Math.max(0, Math.floor((start - Date.now())/1000));
-    $("cdD").textContent = Math.floor(s/86400); s %= 86400;
-    $("cdH").textContent = String(Math.floor(s/3600)).padStart(2,"0");  s %= 3600;
-    $("cdM").textContent = String(Math.floor(s/60)).padStart(2,"0");
-    $("cdS").textContent = String(s % 60).padStart(2,"0");
+    const tpe = d => Math.floor((d.getTime() + 8*3600e3) / 86400e3);
+    const days = Math.max(0, tpe(start) - tpe(new Date()));
+    $("cdD").textContent = days; $("cdD2").textContent = days;
   }
-  tick(); setInterval(tick, 1000);
+  tick(); setInterval(tick, 60000);
 
   // ---- scroll reveal ----
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
@@ -654,10 +667,10 @@ const CONFIG = {
   form.addEventListener("change", e => {
     if (e.target.name === "attending"){
       $("attFields").classList.toggle("on", e.target.value === "yes");
-      $("errAtt").style.display = "none";
+      $("errAtt").style.display = "none"; document.querySelector(".choice").classList.remove("invalid");
     }
   });
-  $("name").addEventListener("input", () => $("errName").style.display = "none");
+  $("name").addEventListener("input", () => { $("errName").style.display = "none"; $("name").classList.remove("invalid"); });
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
@@ -665,13 +678,21 @@ const CONFIG = {
     const fd = new FormData(form);
     const name = (fd.get("name")||"").trim();
     const att = fd.get("attending");
-    if (!name){ $("errName").style.display="block"; $("name").focus(); return; }
-    if (!att){ $("errAtt").style.display="block"; return; }
+    $("name").classList.toggle("invalid", !name);
+    document.querySelector(".choice").classList.toggle("invalid", !att);
+    if (!name) $("errName").style.display="block";
+    if (!att) $("errAtt").style.display="block";
+    if (!name || !att){
+      const first = !name ? $("name") : document.querySelector(".choice");
+      first.scrollIntoView({behavior:"smooth", block:"center"});
+      if (!name) setTimeout(() => $("name").focus({preventScroll:true}), 400);
+      return;
+    }
     if (fd.get("website")) return; // bot
 
     const yes = att === "yes";
     const data = {
-      name, attending: att, side: fd.get("side"),
+      name, attending: att,
       adults: yes ? steppers.adults.get() : 0,
       children: yes ? steppers.children.get() : 0,
       vegetarian: yes ? steppers.vegetarian.get() : 0,
@@ -694,7 +715,7 @@ const CONFIG = {
       const zh = lang==="zh";
       $("thanksMsg").textContent = yes
         ? (zh ? name + "，期待 2 月 20 日與您相見！" : "We can't wait to celebrate with you on February 20, " + name + "!")
-        : (zh ? name + "，謝謝您的回覆，我們會想念您的！" : "Thank you for letting us know, " + name + " — you'll be missed!");
+        : (zh ? name + "，雖然遺憾無法相聚，仍感謝您的回覆與祝福！" : "Thank you for letting us know, " + name + " — you'll be missed!");
       $("formCard").style.display = "none"; $("thanks").classList.add("show");
       $("thanks").scrollIntoView({behavior:"smooth", block:"center"});
     } catch(err){
