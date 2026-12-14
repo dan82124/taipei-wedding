@@ -12,7 +12,7 @@ const SHEET_NAME = 'RSVP';
 
 const HEADERS = [
   '時間 Submitted', '姓名 Name', '出席 Attending', '親友 Side',
-  '成人 Adults', '兒童 Children', '素食 Vegetarian', '兒童座椅 High chairs',
+  '成人 Adults', '兒童 Children', '素食 Vegetarian', '兒童餐椅 High chairs',
   '飲食需求 Dietary', '聯絡 Phone/LINE', '祝福 Message', '語言 Lang'
 ];
 
@@ -38,7 +38,7 @@ function doPost(e) {
       yes ? num_(p.vegetarian) : 0,
       yes ? num_(p.highchairs) : 0,
       clean_(p.dietary, 200),
-      clean_(p.contact, 80),
+      asText_(clean_(p.contact, 80)),   // keep leading 0 in phone numbers
       clean_(p.message, 1000),
       p.lang === 'en' ? 'EN' : '中文'
     ]);
@@ -70,6 +70,11 @@ function clean_(v, max) {
   let s = String(v || '').trim().slice(0, max);
   if (/^[=+\-@]/.test(s)) s = "'" + s;
   return s;
+}
+
+// Store digit-leading values (phone numbers) as text so Sheets keeps the leading 0.
+function asText_(s) {
+  return /^\d/.test(s) ? "'" + s : s;
 }
 
 function num_(v) {
