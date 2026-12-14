@@ -489,8 +489,9 @@
       </div></div>
 
       <div class="field">
-        <label class="lb" for="contact"><span lang-show="zh">電話或 LINE ID</span><span lang-show="en">Phone or LINE ID</span><span class="opt"><span lang-show="zh">（選填）</span><span lang-show="en">optional</span></span></label>
-        <input type="text" id="contact" name="contact" maxlength="80" autocomplete="tel">
+        <label class="lb" for="contact"><span lang-show="zh">電話或 LINE ID</span><span lang-show="en">Phone or LINE ID</span></label>
+        <input type="text" id="contact" name="contact" maxlength="80" autocomplete="tel" required>
+        <div class="err" id="errContact"><span lang-show="zh">請留下電話或 LINE ID，方便我們聯絡您</span><span lang-show="en">Please leave a phone number or LINE ID so we can reach you</span></div>
       </div>
 
       <div class="field">
@@ -671,21 +672,26 @@ const CONFIG = {
     }
   });
   $("name").addEventListener("input", () => { $("errName").style.display = "none"; $("name").classList.remove("invalid"); });
+  $("contact").addEventListener("input", () => { $("errContact").style.display = "none"; $("contact").classList.remove("invalid"); });
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    ["errName","errAtt","errSend"].forEach(id => $(id).style.display = "none");
+    ["errName","errAtt","errContact","errSend"].forEach(id => $(id).style.display = "none");
     const fd = new FormData(form);
     const name = (fd.get("name")||"").trim();
     const att = fd.get("attending");
+    const contact = (fd.get("contact")||"").trim();
+    const contactOk = contact.length >= 3;
     $("name").classList.toggle("invalid", !name);
+    $("contact").classList.toggle("invalid", !contactOk);
+    if (!contactOk) $("errContact").style.display="block";
     document.querySelector(".choice").classList.toggle("invalid", !att);
     if (!name) $("errName").style.display="block";
     if (!att) $("errAtt").style.display="block";
-    if (!name || !att){
-      const first = !name ? $("name") : document.querySelector(".choice");
+    if (!name || !att || !contactOk){
+      const first = !name ? $("name") : !att ? document.querySelector(".choice") : $("contact");
       first.scrollIntoView({behavior:"smooth", block:"center"});
-      if (!name) setTimeout(() => $("name").focus({preventScroll:true}), 400);
+      if (!name || (att && !contactOk)) setTimeout(() => first.focus({preventScroll:true}), 400);
       return;
     }
     if (fd.get("website")) return; // bot
@@ -698,7 +704,7 @@ const CONFIG = {
       vegetarian: yes ? steppers.vegetarian.get() : 0,
       highchairs: yes ? steppers.highchairs.get() : 0,
       dietary: yes ? (fd.get("dietary")||"").trim() : "",
-      contact: (fd.get("contact")||"").trim(),
+      contact,
       message: (fd.get("message")||"").trim(),
       lang
     };
