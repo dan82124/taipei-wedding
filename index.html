@@ -699,7 +699,9 @@ const CONFIG = {
   hostsBody: "",
   hostsSig: "",
 
-  // Program (shown under the details). Times are approximate.
+  // Program (shown under the details). Hidden until confirmed with the planner —
+  // set showTimeline to true once the run of show is final.
+  showTimeline: false,
   timeline: [
     { t: "11:30", zh: "賓客入席 ・ 迎賓", en: "Guests arrive · Welcome" },
     { t: "12:00", zh: "新人進場 ・ 喜宴開席", en: "Grand entrance · Lunch is served" },
@@ -752,6 +754,7 @@ const CONFIG = {
     }
     $("galleryNote").textContent = zh ? CONFIG.photoCaptionZh : CONFIG.photoCaptionEn;
     $("timelineNote").textContent = zh ? CONFIG.timelineNoteZh : CONFIG.timelineNoteEn;
+    document.querySelector(".program").hidden = !CONFIG.showTimeline;
     const tl = $("timeline"); tl.textContent = "";
     CONFIG.timeline.forEach(i => {
       const d = document.createElement("div"); d.className = "titem";
