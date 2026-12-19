@@ -32,7 +32,9 @@ Open the live site, send a test RSVP, and check that a row appears in the Sheet.
 
 ## 5. Adding wedding photos
 1. Make a `photos` folder next to `index.html` and put your pictures in it, e.g. `01.jpg` … `06.jpg`.
-   - Slot 1 is the big portrait (tall). Slot 2 is wide (landscape). Slots 3–4 are small. Slots 5–6 are medium landscape.
+   - The photos show as a swipeable carousel, in the order you list them. Portrait and landscape both work; each photo is shown whole, never cropped.
+   - Prefer a grid instead? Set `photoLayout: "grid"` (slot 1 = big portrait, 2 = wide, 3–4 small, 5–6 medium).
+   - Any number of photos works in the carousel; it isn't limited to six.
    - Resize to about 1600–2000 px on the long side (JPG, quality ~80) so phones load them quickly.
 2. In `index.html`, find `CONFIG` and fill in `photos: ["photos/01.jpg", "photos/02.jpg", ...]` in the order you want.
    Any slot left as `""` shows a placeholder frame.
