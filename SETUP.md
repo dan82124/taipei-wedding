@@ -23,8 +23,9 @@ In the same `CONFIG` block, confirm these before sharing:
 
 ## 3. Hosting (done)
 - Repo: github.com/dan82124/taipei-wedding. GitHub Pages serves it from `main` / root.
-- Live at https://dan82124.github.io/taipei-wedding/
-- Custom domain (to do): in Hang's Canva DNS, add **CNAME**, name `taipei`, value `dan82124.github.io`. Then go to repo Settings → Pages → Custom domain → `taipei.ciaohanganddan.com`, and turn on Enforce HTTPS once it's available.
+- Live at https://hanganddantw.com/ (the old https://dan82124.github.io/taipei-wedding/ link redirects there)
+- Domain bought at GoDaddy. DNS: four A records for `@` → 185.199.108.153 / 109 / 110 / 111.153, and CNAME `www` → `dan82124.github.io`.
+- GitHub repo Settings → Pages → Custom domain = `hanganddantw.com`, Enforce HTTPS on. Keep the `CNAME` file in the repo.
 - To update the site, edit `index.html`, commit, and `git push`. Pages redeploys in about a minute.
 
 ## 4. Test it
