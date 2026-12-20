@@ -672,7 +672,7 @@ const CONFIG = {
 
   // Banquet start/end, Taipei time (UTC+8). Used for countdown + calendar.
   start: "2027-02-20T11:30:00+08:00",
-  end:   "2027-02-20T14:30:00+08:00",
+  end:   "2027-02-20T15:00:00+08:00",
 
   timeZh: "上午 11:30 入席 ・ 12:00 開席",
   timeEn: "Doors 11:30 am · Lunch at noon",
@@ -772,7 +772,7 @@ const CONFIG = {
     + "&dates=" + fmt(start) + "/" + fmt(end)
     + "&ctz=Asia/Taipei"
     + "&location=" + encodeURIComponent("台北凱達大飯店 3樓 宴會2廳, 台北市萬華區艋舺大道167號")
-    + "&details=" + encodeURIComponent(CONFIG.timeZh + "\n" + location.href.split("#")[0] + "#getting-there");
+    + "&details=" + encodeURIComponent(CONFIG.timeZh + "\n約 15:00 結束（時間僅供參考）\n" + location.href.split("#")[0] + "#getting-there");
   if (/android/i.test(navigator.userAgent)) $("calGoogle").parentNode.prepend($("calGoogle"));
   $("emailLink").href = "mailto:" + CONFIG.email;
   $("emailLink").textContent = CONFIG.email;

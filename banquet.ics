@@ -7,13 +7,13 @@ BEGIN:VEVENT
 UID:dan-hang-taipei-banquet-20270220@dan82124.github.io
 DTSTAMP:20261219T000000Z
 DTSTART:20270220T033000Z
-DTEND:20270220T063000Z
+DTEND:20270220T070000Z
 SUMMARY:李孟穎 & 茶清姮 喜宴 ・ Dan & Hang Wedding Banquet
 LOCATION:台北凱達大飯店 3樓 宴會2廳\, 台北市萬華區艋舺
  大道167號
-DESCRIPTION:11:30 入席 ・ 12:00 開席\n台北凱達大飯店 3樓 宴
- 會2廳（台鐵萬華站上方）\n交通與停車：https://hanganddantw
- .com/#getting-there
+DESCRIPTION:11:30 入席 ・ 12:00 開席\n約 15:00 結束（時間僅供
+ 參考）\n台北凱達大飯店 3樓 宴會2廳（台鐵萬華站上方
+ ）\n交通與停車：https://hanganddantw.com/#getting-there
 URL:https://hanganddantw.com/
 BEGIN:VALARM
 ACTION:DISPLAY
